@@ -1,7 +1,7 @@
 ################################################################################
 # Project: Methods comparison for small-population MMR estimates
 # Author: Anonymized for peer-review
-# Last update: 18.08.26
+# Last update: 25.08.26
 ################################################################################
 
 # Clearing environment and loading packages
@@ -21,8 +21,8 @@ library(cmdstanr)
 library(readxl)
 options(brms.backend = "cmdstanr")
 
-# Setting working drive
-setwd("C:/Users/beadl/Documents/Github/mmr-simulation-v2")
+# Setting working drive here!!!
+setwd("")
 
 # Loading WHO data (UN member countries)
 d <- read.csv("AC597B1_ALL_LATEST.csv") %>%
@@ -871,8 +871,7 @@ failure_case_summary <- worst_bgam_cases %>%
   )
 
 print(failure_case_summary, n = Inf)
-dfghd
-# calc_volatility/calc_trend/calc_max_jump kept alive — LOO block reuses them.
+
 rm(metrics, metrics_long)
 
 ################################################################################
@@ -895,7 +894,8 @@ rankings_by_births <- lapply(birth_counts, function(b) {
     ungroup() %>%
     select(method, metric, rank) %>%
     pivot_wider(names_from = metric, values_from = rank) %>%
-    mutate(overall_rank = (2*volatility + max_jump + mape + mae + trend_error) / 6) %>%
+    mutate(overall_rank = (2*volatility + max_jump + mape + mae 
+                           + trend_error) / 6) %>%
     arrange(overall_rank)
 })
 names(rankings_by_births) <- paste0("b", birth_counts)
@@ -926,10 +926,13 @@ build_prior_from_reference <- function(ref_df) {
 
 make_brms_prior <- function(prior_stats) {
   c(
-    prior_string(paste0("student_t(3, ", round(prior_stats$level_center, 1), ", ",
-                        round(prior_stats$level_scale, 1), ")"), class = "Intercept"),
+    prior_string(paste0("student_t(3, ", 
+                        round(prior_stats$level_center, 1), ", ",
+                        round(prior_stats$level_scale, 1), ")"), 
+                 class = "Intercept"),
     prior(normal(0, 20), class = sds),
-    prior_string(paste0("student_t(3, 0, ", round(prior_stats$within_scale, 1), ")"),
+    prior_string(paste0("student_t(3, 0, ", 
+                        round(prior_stats$within_scale, 1), ")"),
                  class = "sigma")
   )
 }
@@ -956,12 +959,14 @@ for (target_country in loo_countries) {
     # Renamed prefix (07-loo-dual- instead of 07-loo-) so any cache files
     # from the earlier thin-plate-only version are not silently reused —
     # they lack the RW2 columns this version produces.
-    file_i <- paste0("07-loo-dual-", gsub(" ", "_", target_country), "-", b, ".rds")
+    file_i <- paste0("07-loo-dual-", gsub(" ", "_", target_country), 
+                     "-", b, ".rds")
     if (file.exists(file_i)) { message("Skipping ", file_i); next }
     
     sim_data_loo <- crossing(sim_id = 1:500) %>%
       rowwise() %>%
-      mutate(data = list(simulate_mmr(true_traj, births = b, sim_id = sim_id))) %>%
+      mutate(data = list(simulate_mmr(true_traj, births = b, 
+                                      sim_id = sim_id))) %>%
       ungroup() %>%
       select(data) %>%
       unnest(data)
@@ -988,7 +993,8 @@ for (target_country in loo_countries) {
         bayes_gam = map(
           data,
           ~ {
-            data_temp <- tibble(mmr = .x$observed_mmr, year = .x$year, obs_se = .x$obs_se)
+            data_temp <- tibble(mmr = .x$observed_mmr, year = .x$year, 
+                                obs_se = .x$obs_se)
             tryCatch({
               fit <- brm(
                 formula = brms_formula, data = data_temp, family = gaussian(),
@@ -1017,7 +1023,8 @@ for (target_country in loo_countries) {
         bayes_rw2 = map(
           data,
           ~ {
-            data_temp <- tibble(mmr = .x$observed_mmr, year = .x$year, obs_se = .x$obs_se)
+            data_temp <- tibble(mmr = .x$observed_mmr, year = .x$year,
+                                obs_se = .x$obs_se)
             k_rw2 <- length(unique(data_temp$year))
             formula_rw2 <- bf(as.formula(paste0(
               "mmr | se(obs_se, sigma = TRUE) ~ s(year, bs = 'ps', m = c(2, 2), k = ",
@@ -1040,7 +1047,8 @@ for (target_country in loo_countries) {
                        ess_tail_min_rw2 = min(draws$ess_tail, na.rm = TRUE))
             }, error = function(e) {
               message("RW2 model failed: ", e$message)
-              tibble(mmr_bayes_rw2 = NA_real_, lo90_rw2 = NA_real_, hi90_rw2 = NA_real_,
+              tibble(mmr_bayes_rw2 = NA_real_, lo90_rw2 = NA_real_, 
+                     hi90_rw2 = NA_real_,
                      n_divergent_rw2 = NA_integer_, max_rhat_rw2 = NA_real_,
                      ess_bulk_min_rw2 = NA_real_, ess_tail_min_rw2 = NA_real_)
             })
@@ -1049,7 +1057,8 @@ for (target_country in loo_countries) {
       ) %>%
       unnest(c(data, bayes_gam, bayes_rw2))
     
-    saveRDS(bayes_loo %>% mutate(target_country = target_country, births = b), file_i)
+    saveRDS(bayes_loo %>% mutate(target_country = target_country, births = b), 
+            file_i)
     rm(sim_data_loo, results_loo, bayes_loo); gc()
   }
 }
@@ -1095,9 +1104,11 @@ loo_metrics <- loo_all %>%
            list(
              volatility  = ~calc_volatility(.x),
              max_jump    = ~calc_max_jump(.x),
-             mape        = ~mean(abs((.x - true_mmr) / true_mmr), na.rm = TRUE) * 100,
+             mape        = ~mean(abs((.x - true_mmr) / true_mmr), 
+                                 na.rm = TRUE) * 100,
              mae         = ~median(abs(.x - true_mmr), na.rm = TRUE),
-             trend_error = ~abs(calc_trend(.x, year) - calc_trend(true_mmr, year))
+             trend_error = ~abs(calc_trend(.x, year) - calc_trend(true_mmr, 
+                                                                  year))
            ),
            .names = "{.fn}_{.col}"),
     .groups = "drop"
@@ -1167,7 +1178,8 @@ loo_rankings <- loo_combos %>%
       ungroup() %>%
       select(method, metric, rank) %>%
       pivot_wider(names_from = metric, values_from = rank) %>%
-      mutate(overall_rank = (2*volatility + max_jump + mape + mae + trend_error) / 6) %>%
+      mutate(overall_rank = (2*volatility + max_jump + mape + mae + 
+                               trend_error) / 6) %>%
       arrange(overall_rank)
   }))
 
