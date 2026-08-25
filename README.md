@@ -44,15 +44,7 @@ Fit files follow the pattern `07-loo-dual-<country>-<b>.rds`, one per combinatio
 
 | File Name | Description |
 |-----------|-------------|
-| `loo_metrics_summary.rds` | Per-simulation performance metrics, all target countries and birth counts |
-| `loo_perf_summary.rds` | Metrics from above, averaged across simulations |
-| `loo_appendix_tables.rds` | Formatted tables and rankings underlying the appendix out-of-sample tables |
 | `loo_performance_all.csv` | Same content as `loo_perf_summary.rds`, in csv format |
-
-## Greenland application
-| File Name | Description |
-|-----------|-------------|
-| `reference_class_sensitivity.rds` | Fitted trajectories and prior hyperparameters under each of the four reference classes tested for Greenland |
 
 # Reference sample countries
 The 31 countries below are those classified as high income in every year of the observation window (1985–2023), per the World Bank's historical income classification, and retained for the reference sample used to build the B-GAM prior. Names are given as they appear in the WHO source file.
