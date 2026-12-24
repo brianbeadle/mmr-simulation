@@ -15,7 +15,7 @@ Four files are included in this repository. As shown in the table below, the fir
 Note: Deaths are drawn from two StatBank sources: an archive series (BEXLD2) covering 1983–2001 and a primary series (SUXLDA1A) covering 2002–2023, manually merged prior to analysis
 
 # Software
-All results were produced in R 4.4.2 on Windows 11 (x86_64). Bayesian models are estimated with `brms` using the `cmdstanr` backend. The packages loaded by the script, with the versions used, are listed below.
+All results were produced in R 4.4.2 on Windows 11 (x86_64). Bayesian models are estimated with `brms` using the `cmdstanr` backend. The packages loaded by the script are listed below with version numbers and purpose.
 
 | Package | Version | Use in the script |
 |---------|---------|-------------------|
@@ -104,7 +104,7 @@ The 31 countries below are those classified as high income in every year of the 
 
 The standard error $\hat{s}_t$ in the B-GAM is a fixed, known input that follows from the Poisson mechanism used in the simulation, $D_t \sim \text{Poisson}(b m_t / 100{,}000)$. $D_t$ therefore has mean and variance both equal to $b m_t/100{,}000$. Since the observed MMR $m^*_t = 100{,}000\, D_t/b$ is a fixed rescaling of $D_t$, its variance is
 
-$$\operatorname{Var}(m^*_t \mid m_t) = \left(\frac{100{,}000}{b}\right)^2 \operatorname{Var}(D_t) = \frac{100{,}000\, m_t}{b},$$
+$$\mathrm{Var}(m^*_t \mid m_t) = \left(\frac{100{,}000}{b}\right)^2 \mathrm{Var}(D_t) = \frac{100{,}000\, m_t}{b},$$
 
 which matches $\hat{s}_t^2$ when the unobservable $m_t$ is replaced by the pooled rate $\hat{m}$ (equation 3 in the paper).
 
