@@ -1,7 +1,7 @@
 ################################################################################
 # Project: Methods comparison for small-population MMR estimates
 # Author: Anonymized for peer-review
-# Last update: 25.08.26
+# Last update: 20.12.26
 ################################################################################
 
 # Clearing environment and loading packages
@@ -22,7 +22,7 @@ library(readxl)
 options(brms.backend = "cmdstanr")
 
 # Setting working drive here!!!
-setwd("")
+setwd("C:/Users/brbe/Documents/GitHub/mmr-simulation")
 
 # Loading WHO data (UN member countries)
 d <- read.csv("AC597B1_ALL_LATEST.csv") %>%
@@ -1297,7 +1297,7 @@ rm(smooth_ma, smooth_exp, smooth_hp, smooth_gam, smooth_gam_weighted,
 fit_gl <- brm(
   formula = brms_formula, data = d_gl, family = gaussian(), prior = brms_prior,
   chains = 4, cores = 4, iter = 2000, warmup = 1000, refresh = 0, silent = 2,
-  control = list(adapt_delta = 0.99, max_treedepth = 12)
+  seed = 44, control = list(adapt_delta = 0.99, max_treedepth = 12)
 )
 summary(fit_gl)
 
@@ -1334,7 +1334,7 @@ formula_rw2_gl <- bf(as.formula(paste0(
 fit_gl_rw2 <- brm(
   formula = formula_rw2_gl, data = d_gl, family = gaussian(), 
   prior = brms_prior, chains = 4, cores = 4, iter = 2000, warmup = 1000, 
-  refresh = 0, silent = 2, 
+  refresh = 0, silent = 2, seed = 44,
   control = list(adapt_delta = 0.995, max_treedepth = 12)
 )
 summary(fit_gl_rw2)
@@ -1356,8 +1356,9 @@ declining_prior <- make_brms_prior(declining_ref_stats)
 
 fit_gl_declining_prior <- brm(
   formula = brms_formula, data = d_gl, family = gaussian(), 
-  prior = declining_prior, chains = 4, cores = 4, iter = 2000, warmup = 1000, 
-  refresh = 0, silent = 2, control = list(adapt_delta = 0.99, max_treedepth = 12)
+  prior = declining_prior, chains = 4, cores = 4, iter = 2000, warmup = 1000,
+  refresh = 0, silent = 2, seed = 44,
+  control = list(adapt_delta = 0.99, max_treedepth = 12)
 )
 summary(fit_gl_declining_prior)
 
@@ -1396,7 +1397,7 @@ ref_class_fits <- imap_dfr(ref_class_defs, function(cty_set, label) {
   fit_i <- brm(
     formula = brms_formula, data = d_gl, family = gaussian(), prior = prior_i,
     chains = 4, cores = 4, iter = 2000, warmup = 1000, refresh = 0, silent = 2,
-    control = list(adapt_delta = 0.99, max_treedepth = 12)
+    seed = 44, control = list(adapt_delta = 0.99, max_treedepth = 12)
   )
   
   fitted_i <- fitted(fit_i, probs = c(0.1, 0.9)) %>%
@@ -1610,6 +1611,9 @@ gl_full_table <- d_gl_all %>%
   arrange(year)
 
 print(gl_full_table, n = 50)
+
+sessionInfo()
+cmdstanr::cmdstan_version()
 
 ################################################################################
 # End
