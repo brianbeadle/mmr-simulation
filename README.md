@@ -104,7 +104,7 @@ The 31 countries below are those classified as high income in every year of the 
 
 The standard error $\hat{s}_t$ in the B-GAM is a fixed, known input that follows from the Poisson mechanism used in the simulation, $D_t \sim \text{Poisson}(b m_t / 100{,}000)$. $D_t$ therefore has mean and variance both equal to $b m_t/100{,}000$. The observed MMR $m^*_t = 100{,}000\, D_t/b$ is $D_t$ multiplied by the constant $100{,}000/b$, so its variance is that constant squared times the variance of $D_t$:
 
-$$\mathrm{Var}(m^*_t \mid m_t) = \left(\frac{100{,}000}{b}\right)^2 \cdot \frac{b\, m_t}{100{,}000} = \frac{100{,}000\, m_t}{b}.$$
+$$\mathrm{Var}(m^*_t \mid m_t) = \left(\frac{100{,}000}{b}\right)^2 \times \frac{b\, m_t}{100{,}000} = \frac{100{,}000\, m_t}{b}.$$
 
 This matches $\hat{s}_t^2$ when the unobservable $m_t$ is replaced by the pooled rate $\hat{m}$ (equation 3 in the paper).
 
