@@ -12,7 +12,7 @@ Four files are included in this repository. As shown in the table below, the fir
 | `greenland-births-deaths.csv` | Annual live births and deaths due to pregnancy-related causes, Greenland, 1983–2023 | Statistics Greenland (2015, 2025, 2026) |
 | `CLASS_hist_2025_07_01.xlsx` | Historic high-income country classifications | World Bank (2025) |
 
-Note: Deaths are drawn from two StatBank sources: an archive series (BEXLD2) covering 1983–2001 and a primary series (SUXLDA1A) covering 2002–2023, manually merged prior to analysis
+Note: Deaths are drawn from two StatBank sources: an archive series (BEELD2) covering 1983–2001 and a primary series (SUELDA1A) covering 2002–2023, manually merged prior to analysis.
 
 # Software
 All results were produced in R 4.4.2 on Windows 11 (x86_64). Bayesian models are estimated with `brms` using the `cmdstanr` backend. The packages loaded by the script, with the versions used, are listed below.
@@ -77,7 +77,7 @@ Fit files follow the pattern `07-loo-dual-<country>-<b>.rds`, one per combinatio
 | `fig6.pdf` | Figure A-4, Greenland estimates under alternative reference classes |
 
 # Reference sample countries
-The 31 countries below are those classified as high income in every year of the observation window (1985–2023), per the World Bank's historical income classification, and with at least twenty years of WHO estimates within that window. They form the reference sample used to build the B-GAM prior. Names are given as they appear in the WHO source file.
+The 31 countries below are those classified as high income in every year they were classified by the World Bank within the observation window (1985–2023), per the World Bank's historical income classification, and with at least twenty years of WHO estimates within that window. They form the reference sample used to build the B-GAM prior. Names are given as they appear in the WHO source file.
 
 | Country | Country |
 |---|---|
@@ -110,7 +110,7 @@ This matches $\hat{s}_t^2$ when the unobservable $m_t$ is replaced by the pooled
 
 ## Basis dimension and the k.check diagnostic
 
-A `k.check` diagnostic is implemented using the `mgcv` package that compares residual patterns across the covariate to a reference distribution. This technique reports a k-index with a *p*-value, where a low k-index and low *p*-value together can indicate an insufficient basis dimension *k*. The test did return a low k-index in this scenario, and an inspection of the residual diagnostics (see Figure A-2 in the appendix of the paper) suggests that this result reflects temporal autocorrelation in the reference series rather than basis inadequacy. This result occurs because serially correlated residuals can appear as an unexplained smooth structure and inflate the test statistic, even when the basis dimension is sufficient to represent the underlying trend (Wood 2017). To confirm basis adequacy, the model was re-estimated across basis dimensions from *k* = 10 to *k* = 20, and the effective degrees of freedom remained stable across all specifications.
+A `k.check` diagnostic is implemented using the `mgcv` package that compares residual patterns across the covariate to a reference distribution. This technique reports a k-index with a *p*-value, where a low k-index and low *p*-value together can indicate an insufficient basis dimension *k*. The test did return a low k-index in this scenario, and an inspection of the residual diagnostics (see Figure A-1 in the appendix of the paper) suggests that this result reflects temporal autocorrelation in the reference series rather than basis inadequacy. This result occurs because serially correlated residuals can appear as an unexplained smooth structure and inflate the test statistic, even when the basis dimension is sufficient to represent the underlying trend (Wood 2017). To confirm basis adequacy, the model was re-estimated across basis dimensions from *k* = 10 to *k* = 20, and the effective degrees of freedom remained stable across all specifications.
 
 For the reference series at $k = 10$, `k.check` returns an EDF of 3.67 against a maximum of 9, with a k-index of 0.59 and a *p*-value of 0.003. Re-estimating across basis dimensions gives the following.
 
