@@ -71,10 +71,10 @@ Fit files follow the pattern `07-loo-dual-<country>-<b>.rds`, one per combinatio
 |-----------|-------------|
 | `fig1.pdf` | Figure 1, MMR trajectories of the 31 reference countries |
 | `fig2.pdf` | Figure 2, Greenland MMR estimates under all methods |
-| `fig3.pdf` | Figure A-2, basis dimension and residual diagnostics |
-| `fig4.pdf` | Figure A-4, trace plots and posterior densities for the Greenland B-GAM |
-| `fig5.pdf` | Figure A-3, mean recovered trajectories in the out-of-sample validation |
-| `fig6.pdf` | Figure A-5, Greenland estimates under alternative reference classes |
+| `fig3.pdf` | Figure A-1, basis dimension and residual diagnostics |
+| `fig4.pdf` | Figure A-3, trace plots and posterior densities for the Greenland B-GAM |
+| `fig5.pdf` | Figure A-2, mean recovered trajectories in the out-of-sample validation |
+| `fig6.pdf` | Figure A-4, Greenland estimates under alternative reference classes |
 
 # Reference sample countries
 The 31 countries below are those classified as high income in every year of the observation window (1985–2023), per the World Bank's historical income classification, and with at least twenty years of WHO estimates within that window. They form the reference sample used to build the B-GAM prior. Names are given as they appear in the WHO source file.
