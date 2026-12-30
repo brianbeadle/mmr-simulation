@@ -1,7 +1,7 @@
 ################################################################################
 # Project: Methods comparison for small-population MMR estimates
-# Author: Anonymized for peer-review
-# Last update: 20.12.26
+# Author: Brian Beadle
+# Last update: 30.12.26
 ################################################################################
 
 # Clearing environment and loading packages
@@ -22,7 +22,7 @@ library(readxl)
 options(brms.backend = "cmdstanr")
 
 # Setting working drive here!!!
-setwd("C:/Users/brbe/Documents/GitHub/mmr-simulation")
+setwd()
 
 # Loading WHO data (UN member countries)
 d <- read.csv("AC597B1_ALL_LATEST.csv") %>%

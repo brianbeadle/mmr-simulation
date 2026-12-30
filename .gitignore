@@ -2,3 +2,8 @@
 *.pdf
 *.csv
 *.txt
+*.png
+.Rhistory
+*.docx
+*.zip
+/replication_files
